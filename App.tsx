@@ -57,7 +57,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Platform.OS === "ios" ? '#fff' : 'aqua',
     alignItems: 'center',
     justifyContent: 'center',
   },
