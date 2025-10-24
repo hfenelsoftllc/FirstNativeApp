@@ -1,58 +1,55 @@
 import { StatusBar } from 'expo-status-bar';
-import { Alert, StyleSheet, Text, Image, Button, SafeAreaView, Pressable, TouchableOpacity, ScrollView, Platform } from 'react-native';
+import { Alert, StyleSheet,Platform, View, Dimensions, Button, Text } from 'react-native';
+import {scale, verticalScale, moderateScale} from 'react-native-size-matters';
+import { useState } from 'react';
 
 export default function App() {
 
   const onButtonPress = () => Alert.alert("Button Pressed")
+  
+  // DImensions
+  // console.log(Dimensions.get('screen'));
+  
+  // const PHONE_HEIGHT = Dimensions.get('screen').height;
+  // const PHONE_WIDTH = Dimensions.get('screen').width;
 
-  return (
-    <SafeAreaView style={styles.container}>
+const [state, setState] = useState(20);
 
-      <Pressable onPress={onButtonPress}>
-        <Image
-        source={require("./assets/fenel.jpg")} 
-        style={styles.image1} 
-        blurRadius={5}/>
-      </Pressable>
+const IncreaseValue = () => setState(prevState => prevState + 1);
+const DecreaseValue = () => setState(prevState => prevState - 1);
 
-      <ScrollView 
-        showsVerticalScrollIndicator={false}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingVertical: 20,
-          paddingHorizontal: 20,
-          backgroundColor: "#d1e7dd"
-        }}
-      >            
-      <Text style={styles.Formatting}>Hello, {Platform.OS==="android" ? "Your are watching Android Programming" : "You are watching IOS Programming"} Fun, </Text>
-      <Text style={styles.Formatting}>Hello, World</Text>
-      <Text style={styles.Formatting}>Hello, World</Text>
-      <Text style={styles.Formatting}>Hello, World</Text>
-      <Text style={styles.Formatting}>Hello, World</Text>
-      <Text style={styles.Formatting}>Hello, World</Text>
-      <StatusBar style="auto" />
-          
-      </ScrollView>
-      <Text style={{
-        color: "red",
-        textDecorationLine: "underline",
+
+
+  return (      
+    <View style={{
+        backgroundColor: 'white',
+        flex: 1,        
       }}
-      onPress={()=> Alert.alert("Text Pressed!")}>This is my lazy training for later interview</Text> 
-      <TouchableOpacity onPress = {onButtonPress}>
-          <Image
-        source={{uri: "https://picsum.photos/200/300"}} 
-        style={styles.image2} 
-        blurRadius={10}/>
-        </TouchableOpacity>
+      >  
+     
+      <View
+        style={{
+          width: scale(300),
+          height: verticalScale(600),
+          backgroundColor: 'tomato',
+      }} 
+      />
 
-        <Button
-        title="Press on me"
-        onPress={onButtonPress} />
-      
-    </SafeAreaView>
+      <Button title="Increase" 
+      onPress={IncreaseValue} />
+      <Text style={{
+        fontSize: 20,
+        color: 'black',
+        textAlign: 'center',
+        margin: 10,
+      }}> {state}</Text>
+      <Button title="Decrease"
+      onPress={DecreaseValue} />   
+    </View>
   );
 }
+
+
 
 const styles = StyleSheet.create({
   container: {
